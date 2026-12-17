@@ -1,46 +1,56 @@
-[1000419671.webm](https://github.com/user-attachments/assets/475ff9f9-58fc-469a-85e7-7394f098879c)
 <div align="center">
 
 # 🎬 PNGTuber Video Studio
 
-**Turn any photo into a reusable 30+ GIF cartoon character library and produce studio-grade Shorts, Reels, TikToks, and YouTube explainers — straight inside Gemini.**
-
-[![Gemini Skill](https://img.shields.io/badge/Gemini-Skill-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://github.com/CarlosPeterDev/pngtuber-video-studio)
-[![Starter Library](https://img.shields.io/badge/GIF%20Marketplace-30%2B%20Poses-FF6B35?style=for-the-badge)](#the-30-gif-full-body-starter-marketplace)
-[![Audio Spec](https://img.shields.io/badge/Audio--14%20LUFS-10C997?style=for-the-badge)](#whats-inside-the-studio)
-[![Formats](https://img.shields.io/badge/Formats-9%3A16%20%7C%2016%3A9%20%7C%201%3A1%20%7C%204%3A5-8B5CF6?style=for-the-badge)](#aspect-aware-safe-zones--ui-system)
+**Turn any photo into a reusable 30+ GIF cartoon character library and produce studio-grade Shorts, Reels, TikToks, and YouTube explainers — straight inside Gemini Task Mode.**
 
 <br />
 
-<!-- Replace the placeholder below with your Google Drive share link once ready -->
-> 🔗 **Direct Add to Gemini (Google Drive Skill Link):** *Coming right up — drop your Drive share link here to save this skill in one click.*
+<a href="https://gemini.google.com/customize/skills/d/19EupNvm_A9aO_GxdrBkUquVqwCiJpPFm?usp=sharing">
+  <img src="https://img.shields.io/badge/✨_ADD_SKILL_TO_GEMINI-ONE--CLICK_INSTALL-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Add Skill to Gemini" height="36" />
+</a>
+
+<br /><br />
+
+![Mode](https://img.shields.io/badge/Requires-Gemini%20Task%20Mode%20ONLY-E11D48?style=flat-square)
+![GIF Marketplace](https://img.shields.io/badge/GIF%20Marketplace-30%2B%20Full--Body%20Poses-FF6B35?style=flat-square)
+![Self-Contained](https://img.shields.io/badge/SKILL.md-100%25%20Self--Contained-10C997?style=flat-square)
+![Audio](https://img.shields.io/badge/Audio--14%20LUFS-0EA5E9?style=flat-square)
+![Formats](https://img.shields.io/badge/Formats-9%3A16%20%7C%2016%3A9%20%7C%201%3A1%20%7C%204%3A5-8B5CF6?style=flat-square)
 
 </div>
+
+> **⚠️ Important: Gemini Task Mode Only (NOT Chat Mode)**
+> This skill works **only in Gemini Task Mode**, *not* standard Chat Mode. Task Mode gives Gemini access to **Google Drive** (to store and reuse your 30+ character GIF library) and the **execution sandbox** (to align poses, synthesize SFX, render motion graphics, and run QA). Standard Chat Mode cannot access Drive or render the final MP4.
 
 ---
 
 ## 🎥 Showcase Result
 
-> **Demo:** *"Why Are Airplane Windows Round?"* — warm editorial parchment theme (`AVIATION ARCHIVE · ISSUE 1954`), animated water-tank pressure counter (`407 → 2,189 → 3,060`), unboxed orange-accent captions, and edge-cropped waist-up PNGTuber narration (`43.8s`).
+### ✈️ *"Why Are Airplane Windows Round?"*
 
-<!-- Upload 1000419669.mp4 by dragging and dropping it directly into GitHub's README editor so GitHub renders an inline video player here! -->
-<p align="center">
-  <em>🎬 Drag &amp; drop <code>1000419669.mp4</code> into this section via GitHub's web editor to display the playable showcase video inline.</em>
-</p>
+https://github.com/user-attachments/assets/475ff9f9-58fc-469a-85e7-7394f098879c
+
+| Highlight | What the Studio Generated End-to-End |
+| :--- | :--- |
+| **Visual World** | Warm archival parchment theme (`AVIATION ARCHIVE · ISSUE 1954`) with De Havilland Comet 1 callout |
+| **Motion Graphics** | Animated water-tank pressure test with clamped counter (`407 → 2,189 → 3,060`) & progressive trim lines |
+| **Character Framing** | Complete full-body Drive pose cropped waist-up with steady scene anchor |
+| **Captions & Audio** | Unboxed kinetic captions with single orange hero accent, synced SFX, mastered to `-14 LUFS` |
+| **Spec** | `43.8s` · `9:16` Vertical (`1080×1920`) · `24 FPS` |
 
 ---
 
-## ✨ Why This Skill Exists
+## ✨ Why It Beats Generic AI Video Skills
 
-Most AI video workflows give you random stock clips, jittery characters, frozen mouths, or ugly box captions. **PNGTuber Video Studio** turns your AI agent into an autonomous **character animator, motion-graphics designer, UI engineer, and video editor**:
-
-- **Zero-friction first run:** Automatically checks if Google Drive is connected (and explains *why* it's needed), then asks a quick batch of onboarding preferences and saves them to persistent memory so you're **never asked again**.
-- **A growing 30+ GIF character marketplace:** Stores complete full-body (head-to-shoes) poses in your Google Drive — and automatically crops waist-up / edge-cropped inside the video for natural creator framing.
-- **Universal syllable-rate lip-sync:** Every single dialogue pose gets its own matching open/closed mouth frames driven directly by your voiceover's audio RMS peaks (4–6 Hz). No frozen mouths, no cross-pose crop-paste glitches.
-- **Strict directional pointing:** Character on the left points right/up-right. Right points left/up-left. Bottom points up. Top peeks point down. Never points at empty space, and never blindly mirrors chest logos.
-- **Real motion graphics & code-driven UI:** Frosted-glass Bento cards, Vox-style highlighter sweeps, progressive trim-path lines, Ken Burns parallax push-ins, clamped counters, film grain, vignette, and synthesized WAV SFX normalized to **-14 LUFS**.
-- **Multi-aspect & multi-script ready:** Built-in safe-zone math for `9:16`, `16:9`, `1:1`, and `4:5` plus **RTL / Arabic & CJK text shaping**.
-- **Watch-and-compare QA loop:** Runs pre-render Python assertions, checks key-frame stills, watches the finished MP4, and auto-fixes defects before handing it over.
+| Problem in Typical AI Videos | How PNGTuber Video Studio Solves It |
+| :--- | :--- |
+| Frozen mouths or weird face glitches | **Universal syllable-rate lip-sync:** Every dialogue pose gets its own open/closed mouth frames driven by voiceover RMS peaks (4–6 Hz). |
+| Character points at empty space | **Strict directional pointing:** Left points right/up-right. Right points left/up-left. Bottom points up. Top peeks point down. Never mirrors chest logos. |
+| Tiny full-body character or awkward half-crop | **Full-body in Drive, waist-up in video:** Complete head-to-shoes assets live in Drive; videos scale them large and naturally edge-crop. |
+| Repeating onboarding questions every chat | **Persistent memory:** Asks once (aspect ratio, captions, voice, music/SFX, visual theme) and saves it forever — never re-asks unless you ask to change it. |
+| Broken Arabic / RTL or clunky boxes | **Multi-script & frosted-glass UI:** Built-in RTL shaping helper, aspect-aware safe zones (`9:16`, `16:9`, `1:1`, `4:5`), and Bento glassmorphism. |
+| Missing scripts when sharing a Gemini link | **100% self-contained `SKILL.md`:** All core Python helpers are embedded directly inside `SKILL.md` — no extra files needed to install! |
 
 ---
 
@@ -48,16 +58,16 @@ Most AI video workflows give you random stock clips, jittery characters, frozen 
 
 ```mermaid
 flowchart TD
-    A["Phase 0: Pre-Flight"] --> B{"Google Drive Connected?"}
-    B -- No --> B1["Ask user to connect Drive\n(explains 30+ GIF library)"]
+    A["User runs @pngtuber-video-studio\nin Gemini Task Mode"] --> B{"Google Drive Connected?"}
+    B -- No --> B1["Pause & ask user to connect Drive\n(explains 30+ GIF library)"]
     B -- Yes --> C{"Saved Preferences\nin Memory?"}
-    C -- No --> C1["Ask 1-time onboarding:\naspect ratio, captions, voice,\nmusic/SFX, visual theme"]
+    C -- No --> C1["1-time onboarding questions:\nformat, captions, voice, music, theme"]
     C1 --> C2["Save to persistent memory\n(never re-ask on future chats)"]
-    C -- Yes --> D["Phase 1: Drive GIF Marketplace"]
+    C -- Yes --> D["Phase 1: 30+ GIF Drive Marketplace"]
     C2 --> D
-    D --> E["Verify 30+ full-body talking GIFs\n(generate missing poses + mouth pairs)"]
-    E --> F["Phase 2: Audio-Driven Lip-Sync\nscripts/animate_character.py"]
-    F --> G["Phase 3: Motion Graphics & Bento UI\nscripts/motion_kit.py + assertions"]
+    D --> E["Reuse existing poses or generate\nmissing poses + verified mouth pairs"]
+    E --> F["Phase 2: Syllable-Rate Lip-Sync\n+ Zero-Jitter Alpha Cleanup"]
+    F --> G["Phase 3: Motion Graphics, Bento UI\n+ Pre-Render Assertions"]
     G --> H["Phase 4: Key-Frame Still Check\n+ Watch-and-Compare QA Loop"]
     H --> I["✅ Final MP4 + Updated Drive Library"]
 ```
@@ -66,7 +76,10 @@ flowchart TD
 
 ## 🎭 The 30-GIF Full-Body Starter Marketplace
 
-Every first-time user starts with **at least 30 verified full-body talking GIFs** stored in Google Drive (`Character Animation Library`). Whenever a future video needs a new gesture or pointing angle, the studio generates it, QA-checks it, and adds it to your library forever.
+Every first-time user starts with **at least 30 verified full-body talking GIFs** stored in Google Drive (`Character Animation Library`). Whenever a future video needs a new gesture, emotion, or pointing angle, the studio creates it, QA-checks it, and adds it to your library forever.
+
+<details>
+<summary><strong>Click to expand all 30 starter poses</strong></summary>
 
 | Category | Count | Starter Poses |
 | :--- | :---: | :--- |
@@ -76,54 +89,30 @@ Every first-time user starts with **at least 30 verified full-body talking GIFs*
 | **Reactions & Emotions** | **7** | `react_amazed_talking`, `react_shocked_talking`, `react_solemn_sad_talking`, `react_laugh_happy_talking`, `react_victory_fists_talking`, `react_thumbs_up_talking`, `react_facepalm_talking` |
 | **Edge-Peek & Dynamic** | **4** | `peek_left_edge_talk`, `peek_right_edge_talk`, `peek_top_upside_down_talk`, `action_clapping_talk` |
 
----
-
-## 🛠️ What's Inside the Studio
-
-| File | Purpose |
-| :--- | :--- |
-| [`SKILL.md`](./SKILL.md) | Complete autonomous workflow: Phase 0 onboarding & Drive check, 30-GIF marketplace spec, pointing rules, safe zones, RTL/multi-script rules, pre-render assertions, and QA loop. |
-| [`scripts/animate_character.py`](./scripts/animate_character.py) | Single-component alpha cleanup (`clean_alpha_islands`), base-foot alignment, jitter-free 24/30 FPS GIF assembly, and syllable-rate WAV RMS lip-sync. |
-| [`scripts/motion_kit.py`](./scripts/motion_kit.py) | Aspect-aware `get_safe_zone()`, Arabic/RTL `shape_text_for_render()`, clamped easing & springs, `ken_burns_crop()`, frosted-glass `draw_glass_card()`, Vox highlighter sweeps, grain/vignette, synthesized 16-bit WAV SFX kit, and `-14 LUFS` FFmpeg loudnorm filter. |
-
-### Aspect-Aware Safe Zones & UI System
-
-| Format | Dimensions | Safe Area | Min Headline |
-| :--- | :---: | :--- | :---: |
-| **Shorts / Reels / TikTok (`9:16`)** | `1080 × 1920` | Top `200px` & bottom `300px` clear | `56px` |
-| **YouTube Landscape (`16:9`)** | `1920 × 1080` | `96px` outer margin, bottom `120px` clear | `48px` |
-| **Square (`1:1`)** | `1080 × 1080` | `72px` side, `90px` top, `120px` bottom clear | `48px` |
-| **Portrait Feed (`4:5`)** | `1080 × 1350` | `72px` side, `90px` top, `120px` bottom clear | `48px` |
+</details>
 
 ---
 
-## 🚀 How to Add This Skill to Gemini
+## 🚀 How to Add & Use This Skill
 
-### Option 1: Add via Google Drive Share Link *(Recommended — Fastest)*
-1. Click the **Direct Add to Gemini** link at the top of this README (added once the Drive share link is live).
-2. Save the skill into your Gemini **Skills Manager**.
-3. Make sure **Google Drive** is connected in your Gemini settings.
+### 1. One-Click Install (Recommended)
+1. Click **[Add Skill to Gemini](https://gemini.google.com/customize/skills/d/19EupNvm_A9aO_GxdrBkUquVqwCiJpPFm?usp=sharing)**.
+2. Click **Save** to add **`pngtuber-video-studio`** to your Gemini Skills.
+3. Switch Gemini to **Task Mode** *(required — not Chat Mode)* and make sure **Google Drive** is connected.
 
-### Option 2: Manual Install from This Repository
-1. Download `SKILL.md`, `scripts/animate_character.py`, and `scripts/motion_kit.py` into a folder named `pngtuber-video-studio/`.
-2. Open **Gemini → Skills Manager → Create / Import Skill** and upload the folder (keeping the `scripts/` subfolder intact).
-3. Ensure the skill is enabled.
+### 2. Why `SKILL.md` Is Self-Contained
+Gemini's shared skill link only distributes the single **`SKILL.md`** file—not separate `scripts/` folders. To make sure everyone gets the full studio experience from the one-click link, **all essential Python helpers are embedded directly inside `SKILL.md`**. *(The standalone `scripts/` files in this repository are kept purely as optional developer references.)*
 
----
-
-## 💬 Quick-Start Prompts
-
-Try mentioning `@pngtuber-video-studio` in a new chat:
-
-- **First-time setup:**
-  > *Use `@pngtuber-video-studio` to make a 45-second Short explaining why airplane windows are round. Walk me through connecting Drive and my video preferences first.*
-- **Next video (reuses your saved Drive GIFs & preferences automatically):**
-  > *Use `@pngtuber-video-studio` to make a 40-second explainer about how noise-canceling headphones work.*
-- **One-off preference override:**
+### 3. Quick-Start Prompts (in Task Mode)
+- **First video ever:**
+  > *Use `@pngtuber-video-studio` to create a 45-second Short explaining why airplane windows are round.*
+- **Next video (reuses your Drive GIFs & saved preferences automatically):**
+  > *Use `@pngtuber-video-studio` to make a 40-second explainer on how noise-canceling headphones work.*
+- **Override a saved setting for one video:**
   > *Use `@pngtuber-video-studio` to make a 16:9 YouTube explainer on quantum tunneling — turn captions ON for this video.*
 
 ---
 
 <div align="center">
-  <sub>Built by <a href="https://github.com/CarlosPeterDev">@CarlosPeterDev</a> · Crafted for first-try-ready AI video creation</sub>
+  <sub>Built by <a href="https://github.com/CarlosPeterDev">@CarlosPeterDev</a> · Crafted for first-try-ready AI video creation in Gemini Task Mode</sub>
 </div>
