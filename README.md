@@ -2,12 +2,12 @@
 
 # 🎬 PNGTuber Video Studio
 
-**Turn any photo into a reusable 30+ GIF cartoon character library and produce studio-grade Shorts, Reels, TikToks, and YouTube explainers — straight inside Gemini Task Mode.**
+**Turn any photo into a reusable 30+ GIF character library and produce studio-grade Shorts, Reels, TikToks, and YouTube explainers — straight inside Gemini Task Mode.**
 
 <br />
 
 <a href="https://gemini.google.com/customize/skills/d/19EupNvm_A9aO_GxdrBkUquVqwCiJpPFm?usp=sharing">
-  <img src="https://img.shields.io/badge/✨_ADD_SKILL_TO_GEMINI-ONE--CLICK_INSTALL-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Add Skill to Gemini" height="36" />
+  <img src="https://img.shields.io/badge/✨_ADD_SKILL_TO_GEMINI-ONE--CLICK_INSTALL-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Add Skill to Gemini" height="38" />
 </a>
 
 <br /><br />
@@ -20,8 +20,22 @@
 
 </div>
 
-> **⚠️ Important: Gemini Task Mode Only (NOT Chat Mode)**
-> This skill works **only in Gemini Task Mode**, *not* standard Chat Mode. Task Mode gives Gemini access to **Google Drive** (to store and reuse your 30+ character GIF library) and the **execution sandbox** (to align poses, synthesize SFX, render motion graphics, and run QA). Standard Chat Mode cannot access Drive or render the final MP4.
+> **⚠️ Requires Gemini Task Mode Only (NOT Chat Mode)**
+> Switch Gemini to **Task Mode** before using this skill. Task Mode unlocks **Google Drive** (to store your reusable 30+ GIF library) and the **execution sandbox** (to align poses, synthesize SFX, render motion graphics, and run QA).
+
+## ⚡ Quick Start (Add → Use → Try)
+
+1. **Add the skill:** Click **[Add Skill to Gemini](https://gemini.google.com/customize/skills/d/19EupNvm_A9aO_GxdrBkUquVqwCiJpPFm?usp=sharing)** and hit **Save**.
+2. **Switch to Task Mode:** Make sure you're in **Gemini Task Mode** (not Chat Mode) with **Google Drive** connected.
+3. **Try a prompt right now:**
+   - **First video ever** *(auto-checks Drive & asks your 1-time preferences)*:
+     > `Use @pngtuber-video-studio to create a 45-second Short explaining why airplane windows are round.`
+   - **Next video** *(silently reuses your saved Drive GIFs & preferences)*:
+     > `Use @pngtuber-video-studio to make a 40-second explainer on how noise-canceling headphones work.`
+   - **One-off tweak** *(override a saved preference for one video)*:
+     > `Use @pngtuber-video-studio to make a 16:9 YouTube explainer on quantum tunneling — turn captions ON for this video.`
+
+*(Just wanted the skill? You're already set! Scroll down if you want to watch the demo and see how everything works under the hood.)*
 
 ---
 
@@ -93,23 +107,9 @@ Every first-time user starts with **at least 30 verified full-body talking GIFs*
 
 ---
 
-## 🚀 How to Add & Use This Skill
+## 📦 Note on `SKILL.md` & `scripts/`
 
-### 1. One-Click Install (Recommended)
-1. Click **[Add Skill to Gemini](https://gemini.google.com/customize/skills/d/19EupNvm_A9aO_GxdrBkUquVqwCiJpPFm?usp=sharing)**.
-2. Click **Save** to add **`pngtuber-video-studio`** to your Gemini Skills.
-3. Switch Gemini to **Task Mode** *(required — not Chat Mode)* and make sure **Google Drive** is connected.
-
-### 2. Why `SKILL.md` Is Self-Contained
-Gemini's shared skill link only distributes the single **`SKILL.md`** file—not separate `scripts/` folders. To make sure everyone gets the full studio experience from the one-click link, **all essential Python helpers are embedded directly inside `SKILL.md`**. *(The standalone `scripts/` files in this repository are kept purely as optional developer references.)*
-
-### 3. Quick-Start Prompts (in Task Mode)
-- **First video ever:**
-  > *Use `@pngtuber-video-studio` to create a 45-second Short explaining why airplane windows are round.*
-- **Next video (reuses your Drive GIFs & saved preferences automatically):**
-  > *Use `@pngtuber-video-studio` to make a 40-second explainer on how noise-canceling headphones work.*
-- **Override a saved setting for one video:**
-  > *Use `@pngtuber-video-studio` to make a 16:9 YouTube explainer on quantum tunneling — turn captions ON for this video.*
+Gemini's shared skill link distributes a single **`SKILL.md`** file (without separate `scripts/` attachments). Because of that, **all essential Python helpers are embedded directly inside `SKILL.md`** so everyone gets the full studio experience from the one-click install link. *(The standalone `scripts/` files in this repo are kept only as optional developer references.)*
 
 ---
 
