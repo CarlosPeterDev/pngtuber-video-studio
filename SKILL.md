@@ -1,12 +1,10 @@
 ---
 name: pngtuber-video-studio
-description: Complete end-to-end PNGTuber, motion-graphics, UI design, and montage video studio. Checks Google Drive connection and runs first-time onboarding preferences (saved to persistent memory), builds a reusable 30-GIF full-body Google Drive marketplace (30 minimum, growing over time with verified talking mouths) from a user's photo, and produces pro 9:16 Shorts/Reels/TikToks, 16:9 YouTube explainers, or 1:1/4:5 posts with directional pointing accuracy, syllable-rate lip-sync, RTL/multi-script text shaping, frosted-glass Bento UI, Vox-style motion moves, synthesized SFX, -14 LUFS audio, aspect-aware safe zones, and mandatory watch-and-compare QA before delivery.
-file_names:
-    - scripts/animate_character.py
-    - scripts/motion_kit.py
-    - SKILL.md
+description: Complete self-contained end-to-end PNGTuber, motion-graphics, UI design, and montage video studio (Task Mode only). Checks Google Drive connection and runs first-time onboarding preferences (saved to persistent memory), builds a reusable 30-GIF full-body Google Drive marketplace (30 minimum, growing over time with verified talking mouths) from a user's photo, and produces pro 9:16 Shorts/Reels/TikToks, 16:9 YouTube explainers, or 1:1/4:5 posts with directional pointing accuracy, syllable-rate lip-sync, RTL/multi-script text shaping, frosted-glass Bento UI, Vox-style motion moves, synthesized SFX, -14 LUFS audio, aspect-aware safe zones, and mandatory watch-and-compare QA before delivery.
 ---
-# PNGTuber Video Studio — Pro Motion Graphics, UI & Montage Edition
+# PNGTuber Video Studio — Self-Contained Pro Edition
+
+> **Important Requirement — Gemini Task Mode Only (NOT Chat Mode):** This skill requires **Gemini Task Mode** because it needs Google Drive access (to store/reuse the 30+ GIF character marketplace) and the Python/FFmpeg sandbox (to align poses, synthesize SFX, render motion graphics, and run QA). If the user is in standard Chat Mode without Drive or sandbox execution, tell them immediately to switch to **Task Mode**.
 
 Produce complete, first-try-ready PNGTuber and motion-graphics videos from start to finish: verify Google Drive & run one-time onboarding preferences, build and grow a **30+ GIF full-body character marketplace** in Google Drive, watch the reference Short to calibrate framing and pacing, enforce **accurate directional pointing**, design clean frosted-glass Bento UI within aspect-aware safe zones, support multi-script/RTL text, animate real motion graphics, synthesize SFX + normalize audio to `-14 LUFS`, and run a mandatory watch-and-compare QA loop before delivering.
 
@@ -22,9 +20,9 @@ Produce complete, first-try-ready PNGTuber and motion-graphics videos from start
 
 Run this phase **first** on every new task before asking for photos or generating assets.
 
-### Step 0.1: Verify Google Drive Connection
+### Step 0.1: Verify Google Drive Connection & Task Mode
 Call `drive:search_files` (searching for `mimeType = 'application/vnd.google-apps.folder' and title contains 'Character Animation'`).
-- **If Google Drive is NOT connected, unauthorized, or Drive tools are missing/failing with a connection error:** **Pause immediately** and ask the user to connect Google Drive to Gemini first. Clearly explain **why**: Google Drive stores their reusable **30+ full-body character GIF marketplace** (plus source PNGs), so future videos can reuse and expand the exact same character without regenerating poses every time. Do NOT proceed with building a one-off local library until Drive is connected or the user explicitly opts out.
+- **If Google Drive is NOT connected, unauthorized, or Drive tools are missing/failing with a connection error:** **Pause immediately** and ask the user to confirm they are in **Gemini Task Mode** and connect Google Drive to Gemini first. Clearly explain **why**: Google Drive stores their reusable **30+ full-body character GIF marketplace** (plus source PNGs), so future videos can reuse and expand the exact same character without regenerating poses every time. Do NOT proceed with building a one-off local library until Drive is connected or the user explicitly opts out.
 - **If Google Drive IS connected:** Continue to Step 0.2.
 
 ### Step 0.2: First-Time Onboarding Questions (Saved to Persistent Memory)
@@ -90,17 +88,13 @@ Never call `video_generation` tools. Using the Google Drive search result from P
 
 ## Phase 2: Universal Syllable-Rate Lip-Sync & Zero-Jitter Animation
 
-Use `scripts/animate_character.py`:
-
 1. **Full-body saved in Drive, edge-cropped in video**: Keep complete head-to-shoes body in every Drive PNG/GIF. Inside the video, scale large (~45-60% visible height for 9:16, ~55-75% for 16:9) so the lower body naturally extends off the bottom/side/top edge.
 2. **Every dialogue pose needs its own clean mouth variants (NEVER crop-paste across poses)**: Always generate matching open-mouth (and blink) variants via `image_gen:generate_image` using that exact pose PNG as `image_references`, editing *only* the mouth. Never crop-paste a mouth/nose from another pose.
-3. **Syllable-rate audio-driven lip-sync**: Drive mouth open/closed frames from short-time RMS peaks/dips (`--audio <voiceover.wav>`) at natural speech speed (4-6 Hz). Never leave any speaking pose stuck open, stuck closed, or lagging behind speech.
+3. **Syllable-rate audio-driven lip-sync**: Drive mouth open/closed frames from short-time RMS peaks/dips of the 16-bit PCM WAV voiceover at natural speech speed (4-6 Hz). Never leave any speaking pose stuck open, stuck closed, or lagging behind speech.
 4. **Zero vibration & FPS lock**: Disable continuous per-frame sinusoidal bounce, squash-and-stretch, rotation jitter, and rapid full-body pose strobing (`i % 6 < 4`). Hold body at 0 px jitter and match the video FPS (**24 FPS** or **30 FPS**).
-5. **Single-component alpha cleanup**: `clean_alpha_islands` keeps only the single largest connected component so floating black discs or smudges cannot survive.
+5. **Single-component alpha cleanup**: Keep only the largest connected alpha component so floating black discs or smudges cannot survive.
 
 ## Phase 3: Directional Pointing, Pro UI System & Motion-Graphics Craft
-
-Use `scripts/motion_kit.py` for safe zones, RTL/multi-script text shaping, easing/springs, frosted-glass Bento cards, parallax zooms, highlighter sweeps, annotations, grain, vignette, and synthesized SFX.
 
 ### A. Directional Pointing Accuracy Rule (STRICT)
 Never let the character point away from the subject or toward empty space:
@@ -111,20 +105,19 @@ Never let the character point away from the subject or toward empty space:
 - **Do NOT blindly mirror** poses with chest text/logos (like `</>`)—generate the opposite-direction pose and upload it to Drive.
 
 ### B. Code-Driven UI, Aspect-Aware Safe Zones & Multi-Script Typography
-Use `get_safe_zone(width, height)` from `scripts/motion_kit.py`:
 - **`9:16` (1080×1920 Shorts/Reels/TikTok):** Central `1080×1420` safe zone — keep **top `200px`** clear of status/search chrome and **bottom `300px`** clear of buttons/descriptions. Bold headline/caption floor **`>= 56px`**.
 - **`16:9` (1920×1080 YouTube landscape):** Keep `96px` outer margin clear and bottom `120px` clear for player controls; headline floor **`>= 48px`**, captions **`>= 42px`**.
 - **`1:1` (1080×1080) & `4:5` (1080×1350):** Keep `72px` side margin, `90px` top, `120px` bottom clear; headline floor **`>= 48px`**.
 - **RTL / Arabic & CJK Text Shaping:** Always route Arabic/Hebrew text through `shape_text_for_render(text)` (`arabic_reshaper` + `python-bidi` when installed) and verify the chosen font file contains glyphs for that script (zero disconnected letters, zero reversed word order, zero tofu boxes). Never stretch text inside `scaleX`.
 - **Caption Toggle Respect:** Render captions **only** when captions are enabled in the user's saved preferences or current prompt. When enabled, use unboxed bold kinetic captions with the video's **one hero accent color** (never dull static boxes).
-- **Frosted-Glass Bento UI (`draw_glass_card`):** Mix asymmetric Bento layouts, frosted-glass cards (blurred backdrop, translucent fill, crisp 1px specular border), generous negative space, and **one consistent hero accent color** per video.
+- **Frosted-Glass Bento UI:** Mix asymmetric Bento layouts, frosted-glass cards (blurred backdrop, translucent fill, crisp 1px specular border), generous negative space, and **one consistent hero accent color** per video.
 - **No Text Collisions:** Ordinary readable text must never overlap badges, charts, or the character's head/hands.
 
 ### C. Real Motion-Graphics Moves & Retention Rhythm
 - **0-3s Tension Hook:** Open mid-problem or with visual proof; move something within the first **15 frames (0.5s)**, and introduce a new visual element/crop/annotation at least every **90 frames (~3s)**.
 - **Seamless Loop Ending (for Shorts/Reels/TikTok):** Craft the final sentence to flow naturally back into the opening line.
-- **Vox-Style Moves:** Slow parallax push-ins (`ken_burns_crop`), multi-shot cropping from 1 high-res image, progressive highlighter sweeps (`draw_highlighter_sweep`), animated annotation lines (`draw_progress_line`), clamped counters/bars (`clamp_lerp`, `spring_settle`), and subtle film grain + vignette (`make_grain_tile`, `make_vignette_mask`).
-- **Sound Design (`synthesize_sfx_kit`) & `-14 LUFS` Loudness:** Synthesize deterministic 16-bit WAV SFX (`pop`, `whoosh`, `thump`, `marker`) synced to motion hits (if SFX enabled), duck background music under speech (if music enabled), and normalize master audio to **`-14 LUFS / -1.0 dBTP`** via `ffmpeg_loudnorm_filter`.
+- **Vox-Style Moves:** Slow parallax push-ins, multi-shot cropping from 1 high-res image, progressive highlighter sweeps, animated annotation lines, clamped counters/bars, and subtle film grain + vignette.
+- **Sound Design & `-14 LUFS` Loudness:** Synthesize deterministic 16-bit WAV SFX (`pop`, `whoosh`, `thump`, `marker`) synced to motion hits (if SFX enabled), duck background music under speech (if music enabled), and normalize master audio to **`-14 LUFS / -1.0 dBTP`** via FFmpeg `loudnorm=I=-14.0:TP=-1.0:LRA=11.0`.
 
 ### D. Mandatory Pre-Render Timeline Assertions
 Run in Python before rendering:
@@ -133,6 +126,113 @@ Run in Python before rendering:
 - `assert all(has_open_and_closed_mouth(pose) for pose, _, _ in character_beats)` (verified mouth pair on every speaking pose).
 - `assert max_count_per_reaction(character_beats) <= 2` (no reaction spamming like `shocked`).
 - `assert pointing_direction_matches_target(pose, char_pos, target_pos)` (never point away from the visual).
+
+## Embedded Python Reference Helpers (Self-Contained — No External Files Required)
+
+Write these helpers into your working directory script during execution (no `scripts/` attachment needed when installed via the shared Gemini link):
+
+```python
+import math, os, random, struct, wave
+from collections import deque
+from PIL import Image, ImageDraw, ImageFilter
+
+def clean_alpha_islands(im):
+    w, h = im.size
+    alpha = im.getchannel("A")
+    px = alpha.load()
+    visited = bytearray(w * h)
+    largest = []
+    for y in range(h):
+        for x in range(w):
+            idx = y * w + x
+            if visited[idx] or px[x, y] < 32:
+                continue
+            comp, q = [], deque([(x, y)])
+            visited[idx] = 1
+            while q:
+                cx, cy = q.popleft()
+                comp.append((cx, cy))
+                for nx, ny in ((cx-1, cy), (cx+1, cy), (cx, cy-1), (cx, cy+1)):
+                    if 0 <= nx < w and 0 <= ny < h:
+                        nidx = ny * w + nx
+                        if not visited[nidx] and px[nx, ny] >= 32:
+                            visited[nidx] = 1
+                            q.append((nx, ny))
+            if len(comp) > len(largest):
+                largest = comp
+    cleaned = Image.new("L", (w, h), 0)
+    cpx = cleaned.load()
+    for cx, cy in largest:
+        cpx[cx, cy] = px[cx, cy]
+    out = im.copy()
+    out.putalpha(cleaned)
+    return out
+
+def compute_audio_rms_per_frame(wav_path, fps=24, silence_thresh=0.015):
+    with wave.open(wav_path, "rb") as wf:
+        sr, ch, sw, nf = wf.getframerate(), wf.getnchannels(), wf.getsampwidth(), wf.getnframes()
+        raw = wf.readframes(nf)
+    samples = struct.unpack(f"<{len(raw)//2}h", raw)
+    if ch > 1:
+        samples = samples[::ch]
+    step = max(1, int(round(sr / fps)))
+    rms = [math.sqrt(sum((s/32768.0)**2 for s in samples[i:i+step])/max(1, len(samples[i:i+step])))
+           for i in range(0, len(samples), step)]
+    speaking = []
+    for i, r in enumerate(rms):
+        if r < silence_thresh:
+            speaking.append(False); continue
+        avg = sum(rms[max(0, i-2):min(len(rms), i+3)]) / max(1, len(rms[max(0, i-2):min(len(rms), i+3)]))
+        peak = r >= avg * 0.90
+        speaking.append(False if (peak and len(speaking) >= 3 and all(speaking[-3:])) else peak)
+    return speaking
+
+def clamp(v, lo=0.0, hi=1.0): return max(lo, min(hi, v))
+def clamp_lerp(a, b, t): return a + (b - a) * clamp(t)
+def ease_out_cubic(t): t = clamp(t); return 1.0 - (1.0 - t) ** 3
+
+def get_safe_zone(width, height):
+    ratio = width / float(max(1, height))
+    if ratio < 0.7:  # 9:16
+        return (int(width*0.05), int(height*200/1920), int(width*0.95), int(height*(1-300/1920)))
+    if ratio > 1.4:  # 16:9
+        return (int(width*0.05), int(height*0.06), int(width*0.95), int(height*0.89))
+    return (int(width*0.065), int(height*0.07), int(width*0.935), int(height*0.905))
+
+def shape_text_for_render(text):
+    if not any(0x0590 <= ord(c) <= 0x08FF or 0xFB1D <= ord(c) <= 0xFEFC for c in text):
+        return text
+    try:
+        import arabic_reshaper
+        from bidi.algorithm import get_display
+        return get_display(arabic_reshaper.reshape(text))
+    except ImportError:
+        return text
+
+def draw_glass_card(base_rgba, box, radius=24, blur_radius=14, tint=(20,26,40,165), border=(255,255,255,65), width=2):
+    x1, y1, x2, y2 = [int(v) for v in box]
+    out = base_rgba.copy()
+    region = out.crop((x1,y1,x2,y2)).filter(ImageFilter.GaussianBlur(radius=blur_radius))
+    mask = Image.new("L", (x2-x1, y2-y1), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0,0,x2-x1-1,y2-y1-1], radius=radius, fill=255)
+    out.paste(region, (x1,y1), mask)
+    ov = Image.new("RGBA", out.size, (0,0,0,0))
+    ImageDraw.Draw(ov).rounded_rectangle([x1,y1,x2,y2], radius=radius, fill=tint, outline=border, width=width)
+    return Image.alpha_composite(out, ov)
+
+def draw_highlighter_sweep(base_rgba, box, t, color=(255,224,60,150), radius=8):
+    p = ease_out_cubic(t)
+    if p <= 0: return base_rgba
+    x1, y1, x2, y2 = box
+    cx2 = int(round(x1 + (x2 - x1) * p))
+    if cx2 <= x1: return base_rgba
+    ov = Image.new("RGBA", base_rgba.size, (0,0,0,0))
+    ImageDraw.Draw(ov).rounded_rectangle([x1,y1,cx2,y2], radius=radius, fill=color)
+    return Image.alpha_composite(base_rgba, ov)
+
+def ffmpeg_loudnorm_filter(i=-14.0, tp=-1.0, lra=11.0):
+    return f"loudnorm=I={i}:TP={tp}:LRA={lra}"
+```
 
 ## Phase 4: Key-Frame Still Check & Watch-and-Compare Self-QA
 
@@ -146,6 +246,7 @@ Run in Python before rendering:
 
 ## Silent Traps Checklist
 
+- Running in standard Chat Mode instead of **Gemini Task Mode**.
 - Proceeding without checking if Google Drive is connected first.
 - Re-asking onboarding preferences that are already saved in persistent memory.
 - Burning captions when the user's saved default or prompt says captions off.
