@@ -128,7 +128,10 @@ Never let the character point away from the subject or toward empty space:
 - **0-3s Tension Hook:** Open mid-problem or with visual proof; move something within the first **15 frames (0.5s)**, and introduce a new visual element/crop/annotation at least every **90 frames (~3s)**.
 - **Seamless Loop Ending (for Shorts/Reels/TikTok):** Craft the final sentence to flow naturally back into the opening line.
 - **Vox-Style Moves:** Slow parallax push-ins, multi-shot cropping from 1 high-res image, progressive highlighter sweeps, animated annotation lines, clamped counters/bars, and subtle vignette.
-- **Sound Design & `-14 LUFS` Loudness:** Synthesize deterministic 16-bit WAV SFX (`pop`, `whoosh`, `thump`, `marker`) synced to motion hits (if SFX enabled), duck background music under speech (if music enabled), and normalize master audio to **`-14 LUFS / -1.0 dBTP`** via FFmpeg `loudnorm=I=-14.0:TP=-1.0:LRA=11.0`.
+- **Proactive Background Music, Sound Effects (SFX) & `-14 LUFS` Loudness:** Unless the user explicitly disabled music/SFX in their saved preferences or current prompt, proactively create and add **both** when they elevate the video:
+  - **Background Music:** Generate or synthesize a subtle, topic-matched instrumental bed (calm lo-fi/ambient for educational explainers, upbeat light pulse for fast Shorts/Reels, cinematic pad for storytelling) and duck it softly under narration (around `-18` to `-22 dB` below voiceover) so speech always stays crisp and intelligible.
+  - **Sound Effects (SFX):** Create and place deterministic 16-bit WAV SFX (`pop`, `whoosh`, `thump`, `marker`, `chime`/`ding` for reveals or correct answers, soft `click` for step-by-step entries, subtle `buzzer`/alert for error beats) synced precisely to visual transitions and motion hits.
+  - **Master Loudness:** Mix voiceover + ducked music + SFX together and normalize the final master track to **`-14 LUFS / -1.0 dBTP`** via FFmpeg `loudnorm=I=-14.0:TP=-1.0:LRA=11.0`.
 - **Quantized Static-Frame Caching:** Cache quantized static slide/background layers (e.g., progress bar quantized to ~1% steps) and bounded composited frames so long-form videos (10–15+ min) encode fast and reproducibly.
 
 ### D. Universal Storytelling, Teaching & Grounding Standards
